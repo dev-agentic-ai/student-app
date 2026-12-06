@@ -3,6 +3,7 @@ package com.saatvik.studentapp.controller;
 import com.saatvik.studentapp.dto.Student;
 import com.saatvik.studentapp.service.StudentService;
 import jakarta.validation.Valid;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -11,9 +12,13 @@ import java.util.List;
 @RequestMapping("student")
 public class StudentController {
 
+    @Value("${test-key}")
+    private String testKey;
+
     private StudentService studentService;
     public StudentController(StudentService studentService){
         this.studentService = studentService;
+        System.out.println(testKey);
     }
 
     @GetMapping
