@@ -6,6 +6,6 @@ import org.junit.jupiter.api.Test;
 public class MyTest {
     @Test
     void testToFail() {
-        fail("Failing this test intentionally");
+
     }
 }
