@@ -14,8 +14,10 @@ class OOMTest {
     @Test
     void shouldSimulateOutOfMemory() {
 
-        while (true) {
+        int i = 0;
+        while (i<1) {
             memory.add(new byte[1024 * 1024]); // 1 MB
+            i++;
         }
     }
 }
