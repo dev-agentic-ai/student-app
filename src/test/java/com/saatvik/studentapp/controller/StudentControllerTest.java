@@ -61,6 +61,6 @@ class StudentControllerTest {
         mockMvc.perform(MockMvcRequestBuilders.get("/student/1"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.id").value(1))
-                .andExpect(jsonPath("$.name").value("Birudeo"));
+                .andExpect(jsonPath("$.name").value("John"));
     }
 }
