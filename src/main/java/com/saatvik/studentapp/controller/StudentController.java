@@ -15,7 +15,7 @@ public class StudentController {
     @Value("${test-key}")
     private String testKey;
 
-    @Value("${student.max-results}")
+    @Value("${student.max-results:50}")
     private int maxResults;
 
     private StudentService studentService;
