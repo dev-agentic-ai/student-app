@@ -32,4 +32,11 @@ public class StudentServiceImpl implements StudentService {
     public Student getById(Long id) {
         return studentDao.findById(id).map(Student::new).orElseThrow();
     }
+
+    @Override
+    public List<Student> searchByName(String prefix) {
+        return getAll().stream()
+                .filter(s -> s.getName().startsWith(prefix))
+                .toList();
+    }
 }

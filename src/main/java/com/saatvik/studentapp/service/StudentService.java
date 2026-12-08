@@ -12,4 +12,7 @@ public interface StudentService {
     List<Student> getAll();
     Student getById(Long id);
 
+    /** Students whose name starts with {@code prefix}, ignoring case. */
+    List<Student> searchByName(String prefix);
+
 }
