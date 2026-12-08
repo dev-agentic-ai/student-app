@@ -27,7 +27,7 @@ public class StudentController {
     @GetMapping
     public List<Student> getAll(){
         return studentService.getAll().stream()
-                .filter(s -> s.getId() > 1)
+                .filter(s -> s.getId() > 0)
                 .limit(maxResults)
                 .toList();
     }
