@@ -7,6 +7,7 @@ import com.saatvik.studentapp.service.StudentService;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Service
 public class StudentServiceImpl implements StudentService {
@@ -29,7 +30,25 @@ public class StudentServiceImpl implements StudentService {
     }
 
     @Override
+    public List<Student> searchByName(String prefix) {
+        return getAll().stream()
+//                .filter(s -> s.getName().startsWith(prefix))
+                .filter(s -> s.getName().toLowerCase().startsWith(prefix.toLowerCase()))
+                .toList();
+    }
+
+    @Override
     public Student getById(Long id) {
         return studentDao.findById(id).map(Student::new).orElseThrow();
     }
+
+    @Override
+    public List<Student> getPage(int page, int size) {
+        return studentDao.findAll().stream()
+                .skip((long) page-1 * size)
+                .limit(size)
+                .map(Student::new)
+                .collect(Collectors.toList());
+    }
+
 }
