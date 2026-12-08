@@ -18,8 +18,11 @@ public class StudentController {
 
     @GetMapping
     public List<Student> getAll(){
-        return studentService.getAll();
+        return studentService.getAll().stream()
+                .filter(s -> s.getId() > 1)
+                .toList();
     }
+
 
     @GetMapping("/{id}")
     public Student getById(@PathVariable Long id){
