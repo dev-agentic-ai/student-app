@@ -44,8 +44,11 @@ public class StudentServiceImpl implements StudentService {
 
     @Override
     public List<Student> getPage(int page, int size) {
+        if (page < 0) {
+            throw new IllegalArgumentException("Page must not be negative");
+        }
         return studentDao.findAll().stream()
-                .skip((long) page-1 * size)
+                .skip((long) page * size)
                 .limit(size)
                 .map(Student::new)
                 .collect(Collectors.toList());
