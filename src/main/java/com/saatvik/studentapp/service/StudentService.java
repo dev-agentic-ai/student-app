@@ -11,5 +11,5 @@ public interface StudentService {
     Student saveStudent(Student student);
     List<Student> getAll();
     Student getById(Long id);
-
+    List<Student> searchByName(String prefix);
 }

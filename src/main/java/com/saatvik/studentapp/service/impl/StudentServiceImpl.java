@@ -29,6 +29,13 @@ public class StudentServiceImpl implements StudentService {
     }
 
     @Override
+    public List<Student> searchByName(String prefix) {
+        return getAll().stream()
+                .filter(s -> s.getName().startsWith(prefix))
+                .toList();
+    }
+
+    @Override
     public Student getById(Long id) {
         return studentDao.findById(id).map(Student::new).orElseThrow();
     }
