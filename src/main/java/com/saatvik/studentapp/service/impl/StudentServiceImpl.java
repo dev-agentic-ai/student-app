@@ -7,6 +7,7 @@ import com.saatvik.studentapp.service.StudentService;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Service
 public class StudentServiceImpl implements StudentService {
@@ -44,7 +45,7 @@ public class StudentServiceImpl implements StudentService {
     @Override
     public List<Student> getPage(int page, int size) {
         return studentDao.findAll().stream()
-                .skip((long) (page-1 ) * size)
+                .skip((long) page * size)
                 .limit(size)
                 .map(Student::new)
                 .collect(Collectors.toList());
