@@ -31,7 +31,8 @@ public class StudentServiceImpl implements StudentService {
     @Override
     public List<Student> searchByName(String prefix) {
         return getAll().stream()
-                .filter(s -> s.getName().startsWith(prefix))
+//                .filter(s -> s.getName().startsWith(prefix))
+                .filter(s -> s.getName().toLowerCase().startsWith(prefix.toLowerCase()))
                 .toList();
     }
 
