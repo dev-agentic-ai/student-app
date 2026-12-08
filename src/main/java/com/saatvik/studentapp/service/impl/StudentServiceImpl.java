@@ -40,4 +40,14 @@ public class StudentServiceImpl implements StudentService {
     public Student getById(Long id) {
         return studentDao.findById(id).map(Student::new).orElseThrow();
     }
+
+    @Override
+    public List<Student> getPage(int page, int size) {
+        return studentDao.findAll().stream()
+                .skip((long) (page-1 ) * size)
+                .limit(size)
+                .map(Student::new)
+                .collect(Collectors.toList());
+    }
+
 }

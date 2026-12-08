@@ -12,4 +12,6 @@ public interface StudentService {
     List<Student> getAll();
     Student getById(Long id);
     List<Student> searchByName(String prefix);
+    List<Student> getPage(int page, int size);
+
 }

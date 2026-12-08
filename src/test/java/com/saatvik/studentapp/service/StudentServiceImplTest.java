@@ -17,13 +17,6 @@ class StudentServiceImplTest {
     private final StudentDao studentDao = mock(StudentDao.class);
     private final StudentServiceImpl service = new StudentServiceImpl(studentDao);
 
-    private static StudentEntity entity(long id, String name) {
-        StudentEntity e = new StudentEntity();
-        e.setId(id);
-        e.setName(name);
-        return e;
-    }
-
     @Test
     void searchByNameIgnoresCase() {
         when(studentDao.findAll()).thenReturn(List.of(entity(1L, "John"), entity(2L, "David"), entity(3L, "johanna")));
@@ -31,6 +24,28 @@ class StudentServiceImplTest {
         List<String> names = service.searchByName("jo").stream().map(Student::getName).toList();
 
         assertEquals(List.of("John", "johanna"), names);
+    }
+
+    private static StudentEntity entity(long id, String name) {
+        StudentEntity e = new StudentEntity();
+        e.setId(id);
+        e.setName(name);
+        return e;
+    }
+
+    private List<String> names(int page, int size) {
+        when(studentDao.findAll()).thenReturn(List.of(entity(1L, "John"), entity(2L, "David"), entity(3L, "Maria")));
+        return service.getPage(page, size).stream().map(Student::getName).toList();
+    }
+
+    @Test
+    void firstPageIsPageZero() {
+        assertEquals(List.of("John", "David"), names(0, 2));
+    }
+
+    @Test
+    void secondPageHasTheRest() {
+        assertEquals(List.of( "Maria"), names(1, 2));
     }
 }
 
