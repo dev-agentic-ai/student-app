@@ -15,6 +15,9 @@ public class StudentController {
     @Value("${test-key}")
     private String testKey;
 
+    @Value("${student.max-results}")
+    private int maxResults;
+
     private StudentService studentService;
     public StudentController(StudentService studentService){
         this.studentService = studentService;
@@ -23,8 +26,10 @@ public class StudentController {
 
     @GetMapping
     public List<Student> getAll(){
-        return studentService.getAll();
+        return studentService.getAll().stream().limit(maxResults).toList();
     }
+
+
 
     @GetMapping("/{id}")
     public Student getById(@PathVariable Long id){

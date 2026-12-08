@@ -121,11 +121,11 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>
-                <configuration>
-                    <rerunFailingTestsCount>2</rerunFailingTestsCount>
-                    <forkCount>1</forkCount>
-                    <reuseForks>true</reuseForks>
-                </configuration>
+<!--                <configuration>-->
+<!--                    <rerunFailingTestsCount>2</rerunFailingTestsCount>-->
+<!--                    <forkCount>1</forkCount>-->
+<!--                    <reuseForks>true</reuseForks>-->
+<!--                </configuration>-->
             </plugin>
         </plugins>
     </build>
